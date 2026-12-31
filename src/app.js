@@ -1,5 +1,5 @@
 /* Shell: routing, rendering, events, toast, confetti, start-up */
-const PAGES=[['today','Today'],['calendar','Calendar'],['health','Health'],['goals','Goals'],['finances','Finances'],['content','Content'],['vision','Vision board','vision'],['balloons','Year in balloons'],['review','Monthly review'],['preferences','Settings']];
+const PAGES=[['today','Today'],['calendar','Calendar'],['health','Health'],['goals','Goals'],['focus','Focus'],['finances','Finances'],['content','Content'],['vision','Vision board','vision'],['balloons','Year in balloons'],['career','Career'],['purchases','Purchases'],['travel','Travel map'],['review','Monthly review'],['insights','Insights'],['preferences','Settings']];
 const main=document.getElementById('main'),dlg=document.getElementById('dlg'),side=document.getElementById('side'),tabs=document.getElementById('tabs');
 
 /* morph: update the page in place, so typing, focus and transitions survive every save */
@@ -65,6 +65,6 @@ addEventListener('resize',()=>render());
 
 function start(d){d=d||{};if(d.ui)Object.assign(ui,d.ui,{modal:null,drag:null,busy:0});
   const h=location.hash.slice(1);ui.page=PAGE[h]?h:PAGE[ui.page]?ui.page:'today';
-  if(loadMirror()&&Object.keys(docs).length)isReady=true;render(true);if(d.y)requestAnimationFrame(()=>scrollTo(0,d.y));connect()}
+  if(loadMirror()&&Object.keys(docs).length)isReady=true;loadLocal();seed();render(true);if(d.y)requestAnimationFrame(()=>scrollTo(0,d.y));connect()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{mirrorNow();flush();const{modal,drag,...u}=ui;return{ui:u,y:scrollY}});
 if(hot?.ready)hot.ready(start);else start(hot?.data);

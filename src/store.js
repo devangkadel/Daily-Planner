@@ -2,18 +2,18 @@
    (p- plan, t- money, j- jar, c- post, l- library, v- vision board); "core" holds the rest.
    They live in the viewer's private area of the artifact database, mirrored in this browser. */
 const DEF={
-  name:'',word:'Success',
+  name:'User',word:'Success',
   goals:[
-    {id:'g1',n:'Get new job and move to Netherlands',e:'🌷',v:0,max:100,u:'%',st:5},
-    {id:'g2',n:'Buy new House',e:'🏡',v:0,max:100,u:'%',st:5},
-    {id:'g3',n:'Buy macbook, ipad, apple watch',e:'💻',v:0,max:3,u:'items',st:1},
-    {id:'g4',n:'Travel around the world',e:'🌍',v:0,max:100,u:'%',st:5}],
+    {id:'g1',n:'goal1',e:'🎯',v:0,max:100,u:'%',st:5},
+    {id:'g2',n:'goal2',e:'🎯',v:0,max:100,u:'%',st:5},
+    {id:'g3',n:'goal3',e:'🎯',v:0,max:100,u:'%',st:5},
+    {id:'g4',n:'goal4',e:'🎯',v:0,max:100,u:'%',st:5}],
   habits:[
-    {id:'h1',n:'Exercise',e:'🏃',c:'#f08d78'},
-    {id:'h2',n:'Meditation',e:'🧘',c:'#a68ae8'},
-    {id:'h3',n:'Learn everyday for atleast 1 hr',e:'📚',c:'#6fbf83'},
-    {id:'h4',n:'Work on self and improve communication',e:'💬',c:'#eebb45'},
-    {id:'h5',n:'Work on side business for 1 hr and keep improving every day',e:'💼',c:'#6fa8ec'}],
+    {id:'h1',n:'example1',e:'✨',c:'#f08d78'},
+    {id:'h2',n:'example2',e:'✨',c:'#a68ae8'},
+    {id:'h3',n:'example3',e:'✨',c:'#6fbf83'},
+    {id:'h4',n:'example4',e:'✨',c:'#eebb45'},
+    {id:'h5',n:'example5',e:'✨',c:'#6fa8ec'}],
   jars:[{id:'main',n:'Savings',g:0}],cats:[],bills:[],gro:[],bh:760
 };
 const DSET={pal:'blossom',place:'alps',phase:'auto',mode:'auto',week:1,df:'dmy',tf:'24',lang:'en-GB',tz:'auto',cur:'INR',den:'comfy',size:'m',conf:true,motion:true,lights:true,
@@ -22,16 +22,22 @@ const DSET={pal:'blossom',place:'alps',phase:'auto',mode:'auto',week:1,df:'dmy',
 const docs={};let dirty={},gone={};const sending={};
 let col=null,assetCap=null,dl=null,synced=false,had=false,uid=null,saveErr='',mode='boot',saveT,mirT;
 const clone=o=>JSON.parse(JSON.stringify(o)),LS='life-planner-2027';
+/* Career, purchases, travel, focus, business log, practice: kept in this browser only, never sent to the database */
+const LOCAL=/^[akbewfnqrz]-/,LS2=LS+'-local';let localWarned=false;
+function saveLocal(){try{localStorage.setItem(LS2,JSON.stringify(Object.fromEntries(Object.entries(docs).filter(([k])=>LOCAL.test(k)))))}
+  catch(e){if(!localWarned){localWarned=true;setTimeout(()=>toast('This browser could not save. Download a backup now.'),0)}}}
+function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS2))||{};for(const k in docs)if(LOCAL.test(k))delete docs[k];Object.assign(docs,o)}catch(e){}}
+addEventListener('storage',e=>{if(e.key===LS2){loadLocal();render()}});
 const nid=p=>p+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 function mirror(){clearTimeout(mirT);mirT=setTimeout(mirrorNow,200)}
 function mirrorNow(){const d={...dirty},g={...gone};for(const k in sending)if(sending[k]==='gone')g[k]=1;else d[k]={...sending[k],...d[k]};
-  try{localStorage.setItem(LS,JSON.stringify({docs,dirty:d,gone:g,uid,synced:synced||had}))}catch(e){}}
+  try{localStorage.setItem(LS,JSON.stringify({docs:Object.fromEntries(Object.entries(docs).filter(([k])=>!LOCAL.test(k))),dirty:d,gone:g,uid,synced:synced||had}))}catch(e){}}
 function loadMirror(){try{const m=JSON.parse(localStorage.getItem(LS));if(m){Object.assign(docs,m.docs);dirty=m.dirty||{};gone=m.gone||{};uid=m.uid;had=!!m.synced;return true}}catch(e){}return false}
 
 /* put merges fields into a document; undefined removes a field. 2 marks an edit made before this device ever read the saved data */
-function put(id,patch){const o={...(docs[id]||{}),...patch};docs[id]=clone(o);const m=dirty[id]??={};for(const k in patch)m[k]=synced||had?1:2;delete gone[id];touch()}
-function drop(id){delete docs[id];delete dirty[id];gone[id]=1;touch()}
+function put(id,patch){const o={...(docs[id]||{}),...patch};docs[id]=clone(o);if(LOCAL.test(id)){saveLocal();return render()}const m=dirty[id]??={};for(const k in patch)m[k]=synced||had?1:2;delete gone[id];touch()}
+function drop(id){delete docs[id];if(LOCAL.test(id)){saveLocal();return render()}delete dirty[id];gone[id]=1;touch()}
 function touch(){mirror();clearTimeout(saveT);saveT=setTimeout(flush,600);render()}
 function dropU(id,msg){const old=clone(docs[id]||{});drop(id);toast(msg||'Deleted',()=>put(id,old))}
 
@@ -48,7 +54,7 @@ function onSnap(q){const seen={};
     const m={...sending[id],...dirty[id]},r=clone(s.data()),l=docs[id]||{};
     for(const k in m){if(m[k]===2&&k in r){if(dirty[id])delete dirty[id][k]}else if(k in l)r[k]=l[k];else delete r[k]}
     if(dirty[id]&&!Object.keys(dirty[id]).length)delete dirty[id];docs[id]=r}
-  if(!q.metadata.fromCache||q.size>=900){if(!q.metadata.fromCache)for(const id in docs)if(!seen[id]&&!dirty[id]&&!sending[id])delete docs[id];
+  if(!q.metadata.fromCache||q.size>=900){if(!q.metadata.fromCache)for(const id in docs)if(!LOCAL.test(id)&&!seen[id]&&!dirty[id]&&!sending[id])delete docs[id];
     synced=had=true;mode='cloud';mirror();flush()}
   if(synced||q.size)ready();render()}
 
@@ -59,7 +65,7 @@ async function connect(){
   use('assets').then(a=>{assetCap=a;render()});use('downloads').then(d=>{dl=d;render()});
   const [db,user]=await Promise.all([use('db'),use('user')]);const id=user&&await user.id();
   if(!db||!id){clearTimeout(slow);mode='local';ready();return status()}
-  if(uid&&uid!==id){for(const k in docs)delete docs[k];dirty={};gone={};had=false}
+  if(uid&&uid!==id){for(const k in docs)if(!LOCAL.test(k))delete docs[k];dirty={};gone={};had=false}
   uid=id;col=db.collection('data/users/'+id);
   col.onSnapshot(q=>{clearTimeout(slow);onSnap(q);status()},()=>{clearTimeout(slow);mode='lost';col=null;ready();status()})}
 addEventListener('pagehide',()=>{mirrorNow();flush()});

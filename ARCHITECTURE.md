@@ -1,5 +1,4 @@
 # Architecture
-
 ## Overview
     action or typing -> handler (A / IN / FN) -> put() -> docs (memory)
                                                   |-> localStorage mirror
@@ -15,6 +14,8 @@
 | `pages-day.js` | shared UI helpers, Today, Calendar, day dialog, habits |
 | `pages-life.js` | Health, Goals, Finances, Content |
 | `pages-year.js` | Vision board, Year in balloons, Monthly review, Settings, backup, calendar file |
+| `pages-work.js` | Career, Purchases, first-run examples |
+| `pages-extra.js` | Travel map, Focus, Insights, Search dialog, extra PDF sections |
 | `report.js` | monthly PDF report |
 | `app.js` | routing, rendering, events, dialog, toast, confetti, start-up |
 | `planner.css` | themes, glass cards, layout, phone rules |
@@ -38,6 +39,10 @@ One listener per event type on `document`:
 - Failed writes are retried. The side menu shows the save state.
 - Two devices editing the same field: the last write wins.
 
+## Browser-only records
+Ids matching `LOCAL` in `store.js` (Career, Purchases, Travel, Focus) go to their own localStorage key and are
+never queued for the database. Travel photos are in IndexedDB. `seed()` runs once per browser and after a reset.
+
 ## Platform capabilities (claude.ai)
 `db` (entries), `user` (private path `data/users/<id>`), `assets` (photos), `downloads` (files).
 Each may be missing, and the app carries on without it.
@@ -52,4 +57,4 @@ and Hindi with no library, but the text cannot be selected or searched.
 
 ## Limits
 - Reminders show only while the planner is open. The calendar file gives phone alerts.
-- A backup holds photo positions, not the photos.
+- A backup holds vision board photo positions, not those photos. Travel photos are included.

@@ -1,15 +1,21 @@
 # Notes for Claude
 
-A single-user 2027 life planner. Plain scripts, no build, no dependencies. See ARCHITECTURE.md.
+A single-user 2027 life planner with 15 pages; Search is a dialog on Today. Plain scripts, no build, no dependencies. See ARCHITECTURE.md.
 
 ## Commands
 - Run: `python3 -m http.server 8000 --directory src` and open `/local.html`
 - Syntax check: `for f in src/*.js; do node --check "$f"; done`
 - Smoke test: `python3 tests/smoke.py` (needs Python Playwright)
 
+## Deploy
+- A push to `main` runs `.github/workflows/deploy.yml`: test, build `_site` from `src/`, publish to GitHub Pages.
+- The build publishes `local.html` as the site's `index.html`.
+
 ## Rules
+- Ids matching `LOCAL` in `store.js` stay in the browser. Never send them to the database.
 - Change only what was asked.
-- No sample data. Only the owner's own answers are built in (`DEF` in `src/store.js`).
+- Keep personal data out of the code. Defaults are placeholders (`DEF` in `src/store.js`); the only examples are the
+  two Career records made by `seed()`.
 - Everything a person types must be editable and deletable.
 - Past days' water is view-only.
 - Keep data backward compatible: never rename document ids or fields without converting old data.

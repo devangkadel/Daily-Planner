@@ -48,6 +48,7 @@ function buildReport(m){
   const jt=items('j').filter(q=>ym(q.d)===m);if(jt.length)P.table(['Date','Savings jar','Amount'],[.2,.55,.25],jt.map(q=>[fD(q.d),c.jars.find(j=>j.id===q.j)?.n||'Jar',(q.a<0?'−':'+')+money(Math.abs(q.a))]));
   P.heading('Plans');const pl=days.flatMap(d=>occ(d).map(e=>[fD(d),e.time?fT(e.time)+(e.end?'–'+fT(e.end):''):'All day',e.t]));pl.length?P.table(['Date','Time','Plan'],[.18,.2,.62],pl):P.text('No plans.',{mut:true});
   P.heading('Content and learning');list([...items('c').filter(q=>q.st===3&&q.done&&ym(q.done)===m).map(q=>`Published: ${q.t} (${q.pf})`),...items('l').filter(q=>q.st===2&&q.done&&ym(q.done)===m).map(q=>`Finished: ${q.t} (${q.ty})`)],'Nothing published or finished.');
+  extraReport(P,m);
   P.heading('Day by day');
   let any=false;for(const k of days){const d=day(k),lines=[];
     const got=hs.filter(h=>d.hab?.[h.id]).map(h=>h.n);if(got.length)lines.push('Habits: '+got.join(', '));
