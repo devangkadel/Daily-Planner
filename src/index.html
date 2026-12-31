@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 life planner</title>
+<meta name="claude:search" content="A personal life planner for the year 2027 with ten pages: today, calendar, health, goals, finances, content, vision board, year in balloons, monthly review and settings. A person ticks habits and to-dos, logs mood, water, sleep and money, and pins photos to a board. Frosted glass cards over an illustrated landscape that changes with the time of day. Also a habit tracker, journal, budget planner and digital diary.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400..800&display=swap">
+<link rel="stylesheet" href="planner.css">
+</head>
+<body data-pal="blossom" data-phase="morning" data-tone="light">
+<div id="scene" aria-hidden="true"></div>
+<div id="app">
+  <nav id="side" class="card" aria-label="Pages"></nav>
+  <main id="main" tabindex="-1"><p class="boot">Opening your planner…</p></main>
+</div>
+<nav id="tabs" class="card" aria-label="Main pages"></nav>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="conf" aria-hidden="true"></canvas>
+<script src="store.js"></script>
+<script src="scene.js"></script>
+<script src="pages-day.js"></script>
+<script src="pages-life.js"></script>
+<script src="pages-year.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
