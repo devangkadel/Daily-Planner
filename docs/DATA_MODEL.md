@@ -1,5 +1,6 @@
 # Data model
 
+## Synced records
 Stored under `data/users/<user id>/`. Locally, all of it sits in localStorage key `life-planner-2027`.
 Dates are `YYYY-MM-DD`. All fields are optional unless the app sets them.
 
@@ -21,4 +22,23 @@ Dates are `YYYY-MM-DD`. All fields are optional unless the app sets them.
 - jar: `id, n, g` · category: `id, n, l, c` · bill: `id, n, a, day, c` · grocery: `id, t, d`
 
 ## Backup file
-`{ "planner": 2027, "saved": "<ISO time>", "docs": { "<id>": {...} } }`
+`{ "planner": 2027, "saved": "<ISO time>", "docs": { "<id>": {...} }, "photos": { "<id>": "<JPEG data URL>" } }`
+
+## Browser-only records
+Never sent to the database. Stored in localStorage key `life-planner-2027-local`.
+
+| Id | Holds |
+| --- | --- |
+| `a-*` | job application: co, role, link, d, fu, st (0 to 4), n |
+| `k-*` | document: n, st, ex, note |
+| `b-*` | purchase item: n, e, price, by, o |
+| `e-*` | amount saved: b (item id), a, d, note |
+| `w-*` | place: n, c, st, bud, d, note, lat, lon, ph (photo ids) |
+| `f-*` | focus session: d, kind, m |
+| `n-DATE` | side business day: t, inc, idea |
+| `q-*` | prompt: t, m |
+| `r-DATE` | practice: prompt, rate, n |
+| `z-timer` | timer state |
+| `z-cfg` | `v` (first-run marker), `hab_learn`, `hab_biz` |
+
+Travel photos are JPEG data URLs in IndexedDB `life-planner-2027-photos`. A backup file holds them under `photos`.

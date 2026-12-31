@@ -238,3 +238,19 @@ body[data-tone=dark] .wh{background:#2a3474}
 /* very narrow phones: boxes go under their labels, all full width */
 @media(max-width:360px){.set:has(select,.fields,input:not([type=checkbox])){flex-direction:column;align-items:stretch;gap:5px;--fw:100%}.set>.fields,.set>select,.set>input:not([type=checkbox]){margin-left:0!important}.fields{justify-items:stretch;grid-template-columns:minmax(0,1fr)}.wh{font-size:.75rem}}
 @media(max-width:700px){.wkg{grid-template-columns:52px repeat(7,minmax(0,1fr));min-width:590px}}
+/* ---------- career, purchases, travel, focus ---------- */
+.warn{color:var(--bad);font-weight:700}.pc.late,.li.late{border-color:var(--bad);border-width:2px}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:start}
+.lib>.pc{align-content:start}.pc a.link{display:inline-flex;align-items:center;justify-self:start}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.payf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.world{display:block;width:100%;height:auto;border-radius:16px;background:var(--in);border:1px solid var(--line)}
+.world>path{fill:color-mix(in srgb,var(--ink) 22%,transparent);stroke:var(--mut);stroke-width:.3;stroke-linejoin:round}
+.pin{cursor:pointer}.pin path{fill:#e8674f;stroke:#fff;stroke-width:.8}.pin.visited path{fill:#2f9e66}
+#pick{cursor:crosshair;margin-block:6px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs:empty{display:none}.thumbs span{position:relative}.thumbs img,.thumbs i{width:88px;height:88px;object-fit:cover;border-radius:12px;display:block;background:var(--in)}.thumbs .ib{position:absolute;top:2px;right:2px;width:30px;height:30px;background:#fff;color:#242848}
+.cover{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.clockface{font-size:clamp(3.6rem,13vw,7rem);text-align:center;padding:6px 0}
+@media(max-width:700px){.stages{grid-template-columns:1fr}.stages .colm{min-height:0}}
+/* search opens near the top, clear of the phone keyboard */
+@media(max-width:700px){dialog:has(#q){margin-top:12px;margin-bottom:auto}}
